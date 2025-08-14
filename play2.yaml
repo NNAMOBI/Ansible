@@ -1,0 +1,62 @@
+-
+  name: second_playbook
+  hosts: localhost
+
+  vars:
+    packages:
+      - java
+      - python
+      - .net
+      - javaScript
+      - go
+
+  # vars:
+  #   ip_address: 134.209.122.216
+  #   servername: prod
+
+  tasks:
+    - name: gather facts
+      debug:
+        var: ansible_facts
+
+    - name: hello World
+      command: echo "hello World"
+      register: var
+
+    - name: run on condition
+      command: echo "running due to the if var changed is true"
+      when: var.changed == true
+
+    - name: run only on macOs
+      command: echo "running on mac only"
+      when: ansible_facts['os_family'] == 'Darwin'
+      tags:
+        - db_related
+
+    - name: date
+      command: date
+      tags:
+        - db_related
+
+    - name: display contents
+      command: ls -lrt chdir=/etc
+
+    - name: running loop
+      command: echo '{{ item }}'
+      loop:
+        - gunjan
+        - isaac
+        - tope
+        - lamide
+        - glory
+
+
+    - include_vars: var.txt
+    - name: running loop using apt command not echo
+      command: echo '{{ item }}'
+      loop: '{{ packages }}'
+      tags:
+        - loop_related
+
+
+

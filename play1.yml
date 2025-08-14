@@ -1,0 +1,33 @@
+-
+ name: first_playbook
+ hosts: localhost
+
+# vars:
+#   ip_address: 134.209.122.216
+#   servername: prod
+
+ tasks:
+  - include_vars: var.yml
+  - name: hello World
+    command: echo "hello World"
+
+  - name: date
+    command: date
+
+  - name: display contents
+    command: ls -lrt /etc
+
+  - name: add contents to file
+    lineinfile:
+      path: file.txt
+      line: 2025-07-19 23:12:56
+    register: var
+
+  - name: add contents
+    lineinfile:
+      path: file.txt
+      line: '{{ ip_address }}'
+
+  - name: run on condition
+    command: echo "running due to the if lineinfile changed is true"
+    when: var.changed == true
